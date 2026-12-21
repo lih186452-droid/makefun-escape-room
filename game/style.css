@@ -12,7 +12,7 @@ svg{display:block;width:100%}
 .spot{position:absolute;background:none;border:none;padding:0}
 .spot span{display:none;background:#131421;padding:.4em;border:1px solid;border-radius:.2em}
 .spot:is(:hover,:focus-visible) span{display:inline-block}
-aside{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;padding:1em;border-left:2px solid #775837;background:linear-gradient(115deg,#272434,#111525)}
+aside{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;padding:1em;border-left:1px solid #b48a53;background:linear-gradient(115deg,#211b2999,#070915bd)}
 h2{margin:0 0 .7em;font-size:1.25em;font-weight:normal;letter-spacing:.04em}
 .locks{justify-content:space-around;font-size:.9em;margin:.7em 0 1.5em;text-align:center}
 .locks span{display:block;width:1.7em;height:1.35em;background:#dda15c;margin:0 auto .5em;border-radius:.2em}
@@ -63,8 +63,10 @@ article p{font-size:.94em;margin:.45em 0;padding-bottom:.45em}
 .mission b{font-size:1.1em}
 .chain,.slots{display:flex;justify-content:space-between;margin:1em 0}
 .chain{background:linear-gradient(#aa804d,#aa804d) center/100% 2px no-repeat}
-.chain i{width:.82em;height:.82em;background:#121321;border:2px solid #edb874;transform:rotate(45deg)}
-.chain .lit{background:#81ffda;border-color:#bafff1;box-shadow:0 0 .55em #58ecbc}
+.chain i{width:1.22em;height:1.22em;color:#edb874;background:radial-gradient(circle,#121321 18%,currentColor 20% 50%,transparent 52%),repeating-conic-gradient(currentColor 0 20deg,transparent 20deg 40deg);border-radius:50%}
+.chain .lit{color:#81ffda;filter:drop-shadow(0 0 .24em #58ecbc)}
+.lock-light{fill:none;stroke:#ffcc65;stroke-width:6;filter:blur(4px);opacity:.46;pointer-events:none;animation:lockGlow 2s ease-in-out infinite alternate}
+@keyframes lockGlow{from{opacity:.26}to{opacity:.92}}
 .spot{cursor:zoom-in}
 .spot:is(:hover,:focus-visible,.beacon):after{content:'';position:absolute;right:12%;top:32%;width:.7em;height:.7em;background:white;border:.18em solid #ffc565;border-radius:50%;box-shadow:0 0 0 .35em #ffb33a66,0 0 1em gold;animation:pulse 1s infinite alternate}
 .Story{background:radial-gradient(#ffeabc,#d8a564);color:#472331;border:6px double #784122;line-height:1.35;width:50%}
