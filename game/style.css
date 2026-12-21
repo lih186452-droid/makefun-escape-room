@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;background:#090c16;color:#ffdda0;font:1.38vw Georgia,serif;display:grid;min-height:100vh;place-items:center}
+main{width:min(100vw,158vh);font-size:min(1.38vw,2.18vh);display:grid;grid-template-columns:78% 22%;background:linear-gradient(110deg,#181c2c,#101324);border:1px solid #776044}
+header,footer,.locks{display:flex;align-items:center;gap:1em}
+header{grid-column:1/3;padding:.7em 1em;border-bottom:1px solid #846345}
+strong{font-size:1.65em;letter-spacing:.025em}
+time{margin-left:auto;font:1.14em monospace}
+button{color:inherit;font:inherit;background:linear-gradient(#313343,#181c2b);cursor:pointer;border:1px solid #916f48;padding:.5em .8em;border-radius:.35em}
+button:hover,.chosen{box-shadow:0 0 1em #ffae4444,inset 0 0 1em #ffa43544;border-color:#ffdd92}
+section,#room,.painting{position:relative}
+svg{display:block;width:100%}
+.spot{position:absolute;background:none;border:none;padding:0}
+.spot span{display:none;background:#131421;padding:.4em;border:1px solid;border-radius:.2em}
+.spot:is(:hover,:focus-visible) span{display:inline-block}
+aside{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;padding:1em;border-left:2px solid #775837;background:linear-gradient(115deg,#272434,#111525)}
+h2{margin:0 0 .7em;font-size:1.25em;font-weight:normal;letter-spacing:.04em}
+.locks{justify-content:space-around;font-size:.9em;margin:.7em 0 1.5em;text-align:center}
+.locks span{display:block;width:1.7em;height:1.35em;background:#dda15c;margin:0 auto .5em;border-radius:.2em}
+.locks span:before{content:'';display:block;width:.85em;height:.85em;border:.18em solid;border-radius:50% 50% 0 0;transform:translate(.24em,-.88em)}
+.locks span:after{content:'♦';position:relative;bottom:1.05em;color:#22202c}
+.open{color:#87e3c4}.open span{background:currentColor}.open span:before{transform:translate(-.25em,-.93em) rotate(-35deg);border-bottom:none}
+article{flex:1;border-top:1px solid #896740;padding-top:1.2em}
+article p{font-size:1em;line-height:1.35;color:#e3d9cb;padding-bottom:.8em;border-bottom:1px solid #ffffff1f;margin:.75em 0}
+article p:first-of-type{color:#ffda92}
+footer{border-top:1px solid #a08053;padding:.7em 1em;justify-content:center}
+footer b{font-size:1.2em;margin-right:.5em}
+footer>*:not(b){width:8.5em;height:6.7em;text-align:center;font-size:.89em}
+footer span{border:1px dashed #75624b;line-height:6.7em;color:#75624b}
+footer svg{height:4em;filter:drop-shadow(0 3px 3px black)}
+#panel:not(:empty){position:absolute;inset:0;background:#08071657;display:grid;place-items:center;overflow:hidden}
+.box{position:relative;width:44%;text-align:center;padding:1.35em;background:radial-gradient(ellipse at top,#353543,#131423);border:4px double #d5a363;border-radius:.6em;box-shadow:0 1em 3em #000;z-index:2}
+.box button{margin:.15em}
+[data-a=Close]{position:absolute;top:.3em;right:.4em;padding:.1em .45em}
+.tray,.books{background:repeating-linear-gradient(94deg,#432023,#592928 12%,#351a20 14%);border:.5em ridge #985837;padding:1em;box-shadow:inset 0 0 2em #000;margin-bottom:1em}
+.tray i{display:block;background:#efd298;color:#512726;padding:1em;transform:rotate(-3deg)}
+.tray svg{height:9em;filter:drop-shadow(0 0 .7em #af78ff)}
+.books b{display:inline-block;padding:2em .5em;background:#275650;border:3px double;font-size:1.45em}
+.books b:nth-child(2){background:#822f39}
+.painting strong{position:absolute;top:30%;left:25%;font-size:4em;color:white;text-shadow:0 0 .3em magenta}
+.face,.dial{width:70%;margin:0 auto .6em}
+.dial{touch-action:none;cursor:grab;background:#0d111c;border:4px ridge #bb905e;border-radius:50%}
+.pad{display:grid;grid-template-columns:repeat(3,1fr)}
+output:not(:empty){position:absolute;bottom:1%;left:5%;right:5%;text-align:center;background:#121421f5;padding:.5em;border:1px solid #d3ac70;pointer-events:none;z-index:4}
+.gear{position:absolute;animation:fall 4s linear infinite;pointer-events:none}
+.medal{font-size:5em}.Victory{margin-right:12%}.Victory h1{font-size:2em;margin:0}
+.star{animation:pulse 3s infinite alternate}
+@keyframes pulse{to{opacity:.48}}
+@keyframes fall{to{transform:translateY(9em) rotate(210deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-aspect-ratio:1/1){
+main{display:flex;flex-direction:column;font-size:1.78vw}
+aside{order:4;font-size:1.9em}
+article p{display:inline-block;width:48%;vertical-align:top;margin:1%}
+footer{font-size:1em}
+}
