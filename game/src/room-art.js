@@ -1,4 +1,4 @@
-export const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const gold='url(#gold)', wood='url(#wood)', ink='#130f1c',metal='url(#steel)'
 const rect=(x,y,w,h,f,s=ink,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`
 const disc=(x,y,r,f,s=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`
@@ -6,11 +6,11 @@ const label=(x,y,t,z=20,c='#ffe198')=>`<text x="${x}" y="${y}" text-anchor="midd
 const gradient=(id,colors,rad=false)=>`<${rad?'radial':'linear'}Gradient id="${id}">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="#${c}"/>`).join('')}</${rad?'radial':'linear'}Gradient>`
 const glow=(x,y,r,id)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" pointer-events="none"/>`
 const frame=(x,y,w,h,f)=>rect(x-9,y-9,w+18,h+18,wood)+rect(x-4,y-4,w+8,h+8,gold)+rect(x,y,w,h,f)
-export function face(hour,minute){
+function face(hour,minute){
 return disc(0,0,67,gold)+disc(0,0,60,'#efd29c')+repeat(12,i=>label(46*Math.sin(i*Math.PI/6),5-46*Math.cos(i*Math.PI/6),i||12,15,ink))+
 [hour*30+minute/2,minute*6].map((a,i)=>`<path transform="rotate(${a})" d="M0 10L-3 -22 0 -${i?43:31} 3 -22Z" fill="${ink}"/>`).join('')+disc(0,0,4,gold)}
-export const landscape=`<svg viewBox="0 0 160 100">${rect(0,0,160,100,'url(#sky)')}${disc(108,35,19,'#ffcc86','none')}<path fill="#484067" d="M0 67L50 15 88 70 138 38 160 50V100H0Z"/><path fill="#b5cddd" d="M27 39L50 15 67 40 48 30 44 38 41 32Z"/><path fill="#181933" d="M0 55Q80 108 160 51V100H0Z"/>${repeat(9,i=>`<path transform="translate(${i*18} ${65+i%4*7})" d="M-10 13L0 -20 10 13Z" fill="#181933"/>`)}</svg>`
-export function workshop(won,wound){
+const landscape=`<svg viewBox="0 0 160 100">${rect(0,0,160,100,'url(#sky)')}${disc(108,35,19,'#ffcc86','none')}<path fill="#484067" d="M0 67L50 15 88 70 138 38 160 50V100H0Z"/><path fill="#b5cddd" d="M27 39L50 15 67 40 48 30 44 38 41 32Z"/><path fill="#181933" d="M0 55Q80 108 160 51V100H0Z"/>${repeat(9,i=>`<path transform="translate(${i*18} ${65+i%4*7})" d="M-10 13L0 -20 10 13Z" fill="#181933"/>`)}</svg>`
+function workshop(won,wound){
 return `<svg viewBox="0 0 1100 680"><defs>
 ${gradient('wood',['281321','733726','a25a32','52232a','2b1420'])}
 ${gradient('gold',['824824','ffd780','fff2b1','d38a36','784126'])}
@@ -58,13 +58,19 @@ ${disc(767,155,86,wood)}${disc(767,66,13,gold)}
 <g transform="translate(767 155)">${wound?face(8,35):face(10,10)}</g>
 ${[226,484,529].map(y=>rect(678,y,178,19,wood)+rect(682,y,178,4,gold)).join('')}
 ${frame(887,105,181,422,won?'#b6efff':wood)}
-${won?glow(965,345,318,'blue')+'<path fill="#a7e9ff77" d="M890 526H1065L1100 680H620Z"/><path fill="url(#wood)" d="M1068 105L1020 54V570L1068 527Z"/>':frame(910,138,134,171,'#47212a')+frame(910,349,134,147,'#44202a')+label(977,242,'☾',66)+disc(912,337,14,gold)+rect(963,273,72,111,metal,'#ddae68')+rect(973,283,52,18,'#602033')+label(999,297,'••••',16,'#ff7777')+repeat(12,i=>rect(974+i%3*18,309+Math.floor(i/3)*17,14,13,'#b6c2bd'))}
+${won?glow(965,345,318,'blue')+'<path fill="#a7e9ff77" d="M890 526H1065L1100 680H620Z"/><path fill="url(#wood)" d="M1068 105L1020 54V570L1068 527Z"/>':frame(910,138,134,171,'#47212a')+frame(910,349,134,147,'#44202a')+label(977,242,'☾',66)+disc(912,337,14,gold)}
 ${rect(196,391,178,175,metal,'#101124',13)}${rect(207,402,156,151,metal,'#839296',9)}
 ${[416,539].map(y=>disc(222,y,5,gold)+disc(348,y,5,gold)).join('')}
 ${disc(283,475,54,ink)}${disc(283,475,48,gold)}${disc(283,475,41,metal)}
 ${repeat(24,i=>`<path transform="rotate(${i*15} 283 475)" d="M283 436v9" stroke="#ffe6ae" stroke-width="3"/>`)}
 ${disc(283,475,25,gold)}${disc(283,475,17,metal)}
 <rect width="1100" height="680" fill="url(#shade)" pointer-events="none"/>
-${glow(999,291,41,won?'blue':'fire')}
+${won?'':rect(927,260,128,183,gold)+rect(932,265,118,173,metal)+
+rect(940,274,102,37,'#061d26','#63ffe0')+
+'<g style="filter:drop-shadow(0 0 4px #34ffce);font:bold 27px monospace">'+label(991,302,'0 0 0 0',23,'#92ffdf')+'</g>'+
+repeat(12,i=>{
+ const x=940+i%3*35,y=318+Math.floor(i/3)*29
+ return rect(x,y,31,25,'#f4cd88')+label(x+15,y+20,'123456789*0#'[i],21,ink)
+})}
 ${repeat(37,i=>`<circle cx="${273+i*79%234}" cy="${201+i*31%167}" r="${.5+i%2}" fill="#fff0bc" opacity=".66"/>`)}
 </svg>`}

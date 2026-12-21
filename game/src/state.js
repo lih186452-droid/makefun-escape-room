@@ -1,13 +1,14 @@
-export const shot=new URLSearchParams(location.search).get('shot')
-export const game={
- step:({cover:4,drawer:2,safe:6,victory:8})[shot]||0,
- panel:({drawer:'Drawer',safe:'Safe',victory:'Victory'})[shot]||'',
- books:['safe','victory'].includes(shot),
- seconds:({cover:154,drawer:86,safe:248,victory:356})[shot]||0,
- selected:'',hour:10,minute:10,dial:0,sequence:'',code:'',hint:0
+const shot=new URLSearchParams(location.search).get('shot')
+const game={
+ step:({cover:7,drawer:2,safe:6,victory:8})[shot]||0,
+ panel:({story:'Story',drawer:'Drawer',safe:'Safe',victory:'Victory'})[shot]||(shot?'':'Story'),
+ books:['cover','safe','victory'].includes(shot),
+ seconds:({cover:322,drawer:86,safe:248,victory:356})[shot]||0,
+ selected:'',hour:10,minute:10,hintCount:0,dial:shot==='safe'?2:0,sequence:shot==='safe'?'57':'',code:'',hint:0
 }
-export const time=()=>[Math.floor(game.seconds/60),game.seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
-export const notes=[
+const g=game
+const time=()=>[Math.floor(game.seconds/60),game.seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+const notes=[
  'The clockmaker hid a key where something still grows.',
  'Brass key found in the planter.',
  'The desk lock clicked open.',
@@ -18,7 +19,7 @@ export const notes=[
  'Safe slip　☀ 93<br>Card reader active.',
  'The workshop is open.'
 ]
-export const hints=[
+const hints=[
  ['Look for life.','Check the leaves.','Click the plant on the left.'],
  ['Find a keyhole.','Look beneath the lamp.','Select Brass key, then click the drawer.'],
  ['Inspect the open lock.','There is a tool inside.','Open Drawer and take the torch.'],

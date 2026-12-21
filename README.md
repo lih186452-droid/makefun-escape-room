@@ -8,7 +8,7 @@ Three locks stand between you and dawn. Find the hour hidden in a mountain paint
 
 ## Play
 
-Run `node serve.ts` with Node 22.18+ and open [the workshop](http://localhost:8080/). The static game uses native browser modules, inline SVG and synthesized audio. It needs no internet connection.
+Double-click `game/index.html` to play offline. Local scripts, inline SVG and synthesized audio need no server. For the preview links below, run `node serve.ts` with Node 22.18+.
 
 Inspect objects by clicking or tapping. Select an inventory item and then its target. Drag the dial or use the arrows and press Set for each number. Type keypad digits or tap the keys. Esc closes a panel and H gives progressively more specific hints. The journal records recent discoveries. After a minute without progress the game offers a nudge.
 
@@ -16,10 +16,10 @@ Inspect objects by clicking or tapping. Select an inventory item and then its ta
 
 | View | What to look for |
 | --- | --- |
-| [Cover](http://localhost:8080/?shot=cover) | One open lock, the torch and the hidden time |
-| [Drawer](http://localhost:8080/?shot=drawer) | A note tucked under the lamp |
+| [Cover](http://localhost:8080/?shot=cover) | Two open locks, four tools and the door reader |
+| [Story](http://localhost:8080/?shot=story) | The clockmaker’s letter |
 | [Safe](http://localhost:8080/?shot=safe) | The rotating dial and two journal clues |
-| [Victory](http://localhost:8080/?shot=victory) | Dawn through the open door and final time |
+| [Victory](http://localhost:8080/?shot=victory) | Rank, elapsed time and hints used |
 
 ## Puzzle chain · spoilers
 
@@ -34,6 +34,8 @@ Inspect objects by clicking or tapping. Select an inventory item and then its ta
 
 Run `node test.mjs` for a simulated playthrough including incorrect answers. It tests the game handlers with a minimal document stub. Browser rendering requires separate inspection.
 
-With Playwright and Chromium available and the server running, `node capture.cjs` saves the four real views listed in shots.json. Each JPEG must fit within 256 KiB. Run `MAKEFUN_OUTPUT_DIR=out node main.ts` after capture to copy the game and images and build the dossier. An empty screenshots directory causes the vendor library to reject the package.
+With Playwright and Chromium available, `node capture.cjs` saves the four real views listed in shots.json. Each JPEG must fit within 256 KiB. Run `MAKEFUN_OUTPUT_DIR=out node main.ts` after capture to copy the game and images and build the dossier. An empty screenshots directory causes the vendor library to reject the package.
 
 MIT license.
+
+Rank S requires zero hint requests and at most ten minutes. Rank A covers other runs with up to three requests. Four or more earn B. Reading the opening letter takes no game time.

@@ -1,7 +1,7 @@
 let context
-export let muted=false
-export function toggle(){muted=!muted}
-export function play(type){
+let muted=false
+function toggle(){muted=!muted}
+function play(type){
  if(muted||!window.AudioContext)return
  context??=new AudioContext()
  const tones=({unlock:[440,660],win:[330,415,494,660,988],error:[145,98],tick:[950]})[type]||[480]

@@ -30,7 +30,7 @@ footer svg{height:4em;filter:drop-shadow(0 3px 3px black)}
 #panel:not(:empty){position:absolute;inset:0;background:#08071657;display:grid;place-items:center;overflow:hidden}
 .box{position:relative;width:44%;text-align:center;padding:1.35em;background:radial-gradient(ellipse at top,#353543,#131423);border:4px double #d5a363;border-radius:.6em;box-shadow:0 1em 3em #000;z-index:2}
 .box button{margin:.15em}
-[data-a=Close]{position:absolute;top:.3em;right:.4em;padding:.1em .45em}
+[data-a=Close]:first-child{position:absolute;top:.3em;right:.4em;padding:.1em .45em}
 .tray,.books{background:repeating-linear-gradient(94deg,#432023,#592928 12%,#351a20 14%);border:.5em ridge #985837;padding:1em;box-shadow:inset 0 0 2em #000;margin-bottom:1em}
 .tray i{display:block;background:#efd298;color:#512726;padding:1em;transform:rotate(-3deg)}
 .tray svg{height:9em;filter:drop-shadow(0 0 .7em #af78ff)}
@@ -53,3 +53,37 @@ aside{order:4;font-size:1.9em}
 article p{display:inline-block;width:48%;vertical-align:top;margin:1%}
 footer{font-size:1em}
 }
+.locks{font-size:1.08em;margin-bottom:1em}
+.locks span{border:2px solid currentColor;box-shadow:0 0 1em currentColor;position:relative}
+.locks span:before{border-width:.23em;transform:translate(.1em,-1em)}
+.locks span:after{position:absolute;inset:0}
+article{padding-top:.7em}
+article p{font-size:.94em;margin:.45em 0;padding-bottom:.45em}
+.mission{border:3px double #b28858;background:linear-gradient(125deg,#49313a,#191727);padding:.85em;margin:.65em 0}
+.mission b{font-size:1.1em}
+.chain,.slots{display:flex;justify-content:space-between;margin:1em 0}
+.chain{background:linear-gradient(#aa804d,#aa804d) center/100% 2px no-repeat}
+.chain i{width:.82em;height:.82em;background:#121321;border:2px solid #edb874;transform:rotate(45deg)}
+.chain .lit{background:#81ffda;border-color:#bafff1;box-shadow:0 0 .55em #58ecbc}
+.spot{cursor:zoom-in}
+.spot:is(:hover,:focus-visible,.beacon):after{content:'';position:absolute;right:12%;top:32%;width:.7em;height:.7em;background:white;border:.18em solid #ffc565;border-radius:50%;box-shadow:0 0 0 .35em #ffb33a66,0 0 1em gold;animation:pulse 1s infinite alternate}
+.Story{background:radial-gradient(#ffeabc,#d8a564);color:#472331;border:6px double #784122;line-height:1.35;width:50%}
+.Story button{background:#522438;color:#ffdda0}
+.Story h2{font-size:2em;margin-bottom:.25em}
+.seal{width:6em;margin:auto}
+.Safe{background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px),linear-gradient(120deg,#101321,#485261 38%,#121824 65%,#37384a);box-shadow:inset 0 0 1em black,0 1em 3em black}
+.dial{background:radial-gradient(circle,#090d16 62%,#bd9157 66%,#23191a 69%);box-shadow:0 .35em .7em black,0 0 0 .2em #e4b671}
+.dial g{filter:drop-shadow(0 2px 4px #000)}
+.slots b{width:31%;font-size:1.35em;background:#090f19;border:2px inset #ac9266;border-radius:.2em;padding:.15em}
+.slots strong{color:#8fffe0;text-shadow:0 0 .3em #28ffd4}
+.Safe button:not(:first-child){font-size:1.25em;padding:.3em 1em}
+.medal{width:1.5em;line-height:1.4;margin:auto auto .2em;border-radius:50%;border:6px double;background:radial-gradient(#813b32,#371427);box-shadow:0 0 .45em #ffc77188}
+/* Keep all eight milestones and the hint control within the room height. */
+@media(min-aspect-ratio:1/1){
+aside{padding:.8em}
+article p{line-height:1.22}
+.mission{padding:.65em}
+}
+.spot[data-a=Keypad] span{position:absolute;top:12%;left:23%}
+.dial path[stroke]{stroke:#fff1c5;filter:drop-shadow(0 0 1px #ffe398)}
+button:active{transform:translateY(1px)}
